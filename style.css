@@ -1,0 +1,191 @@
+/* ===== BASIS ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+  
+body {
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1b2b4a, #050b16);
+    color: #eef3ff;
+    overflow-x: hidden;
+}
+  
+/* ===== HEADER ===== */
+header {
+    text-align: center;
+    padding: 4rem 1rem;
+}
+  
+header h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+}
+  
+header p {
+    margin-top: 1rem;
+    color: #dbe7ff;
+}
+  
+/* ===== MAIN CARDS ===== */
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+  
+.card {
+    padding: 2rem;
+    border-radius: 1.5rem;
+    -webkit-backdrop-filter: blur(6px); /* For Safari */
+    backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+  
+/* ===== ❄️ SNEEUW ===== */
+#snow span {
+    position: fixed;
+    top: -10px;
+    width: 8px;
+    height: 8px;
+    background: white;
+    -webkit-animation: fall linear infinite; /* For Safari */
+    animation: fall linear infinite;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+  
+@keyframes fall {
+    to {
+      transform: translateY(110vh);
+    }
+}
+  
+/* ===== 💡 KERSTLAMPJES ===== */
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding-top: 10px;
+    pointer-events: none;
+}
+  
+.lights span {
+    position: relative;
+    width: 14px;
+    height: 20px;
+    border-radius: 50% 50% 45% 45%;
+    -webkit-animation: glow 2s infinite alternate; /* For Safari */
+    animation: glow 2s infinite alternate;
+    box-shadow: 0 0 12px currentColor;
+    animation: glow 2s infinite alternate;
+}
+  
+.lights span::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: #333;
+    border-radius: 2px;
+}
+  
+.lights span:nth-child(4n+1) { background: red; color: red; }
+.lights span:nth-child(4n+2) { background: gold; color: gold; }
+.lights span:nth-child(4n+3) { background: lime; color: lime; }
+.lights span:nth-child(4n+4) { background: dodgerblue; color: dodgerblue; }
+  
+.lights span:nth-child(even) {
+    animation-duration: 1.5s;
+}
+  
+@keyframes glow {
+    from {
+      opacity: 0.6;
+      box-shadow: 0 0 6px currentColor;
+    }
+    to {
+      opacity: 1;
+      box-shadow: 0 0 16px currentColor;
+    }
+}
+  
+/* ===== SNEEUWPOPPEN ===== */
+.snowmen {
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    pointer-events: none;
+    overflow: hidden;
+}
+  
+.snowman {
+    position: absolute;
+    -webkit-animation: walk-right 25s linear infinite; /* For Safari */
+    animation: walk-right 25s linear infinite;
+    width: 40px;
+    height: 60px;
+    animation: walk-right 25s linear infinite;
+    -webkit-animation-name: walk-left; /* For Safari */
+    animation-name: walk-left;
+}
+/* Richtingen */
+.snowman.left {
+    animation-name: walk-left;
+}
+  
+.snowman.slow {
+    animation-duration: 40s;
+}
+  
+/* Lichaam */
+.snowman::before,
+.snowman::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 50%;
+}
+  
+.snowman::before {
+    bottom: 0;
+    width: 40px;
+    height: 40px;
+}
+  
+.snowman::after {
+    bottom: 28px;
+    width: 26px;
+    height: 26px;
+}
+  
+/* Hoed */
+.snowman {
+    box-shadow: 0 -12px 0 -6px black;
+}
+  
+/* Animaties */
+@keyframes walk-right {
+    from { left: -60px; }
+    to { left: 100%; }
+}
+  
+@keyframes walk-left {
+    from { right: -60px; }
+    to { right: 100%; }
+}

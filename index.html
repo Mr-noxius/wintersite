@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wonderlijke Winter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="night">
+
+  <header>
+    <h1>Wonderlijke Winter</h1>
+    <p>Waar sneeuw fluistert en lichtjes verhalen vertellen</p>
+  </header>
+
+  <main>
+    <section class="card">Sneeuwnachten vol stilte en sterren.</section>
+    <section class="card">Bevroren bossen waar tijd slaapt.</section>
+    <section class="card">Warm licht achter beslagen ramen.</section>
+  </main>
+
+  <div id="snow"></div>
+
+  <!-- ⛄ Sneeuwpoppen -->
+  <div class="snowmen">
+    <div class="snowman left"></div>
+    <div class="snowman right"></div>
+    <div class="snowman left slow"></div>
+  </div>
+  <div class="lights">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  
+
+  <script>
+    // Sneeuw
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 60; i++) {
+      const flake = document.createElement("span");
+      flake.style.left = Math.random() * 100 + "%";
+      flake.style.animationDuration = 5 + Math.random() * 10 + "s";
+      flake.style.opacity = Math.random();
+      snow.appendChild(flake);
+    }
+  </script>
+
+</body>
+</html>
+
+
